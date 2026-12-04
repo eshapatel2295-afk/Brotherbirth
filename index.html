@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10091f">
+    <title>Happy 21st Birthday, Bhai!</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Animated background -->
+    <div class="background-effects" aria-hidden="true">
+        <div class="aurora aurora-one"></div>
+        <div class="aurora aurora-two"></div>
+        <div class="aurora aurora-three"></div>
+        <div class="stars" id="stars"></div>
+    </div>
+
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <!-- Welcome screen -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-card">
+            <div class="welcome-sparkle">✦</div>
+            <p class="eyebrow">A LITTLE SURPRISE FOR SOMEONE SPECIAL</p>
+            <div class="gift-icon">🎁</div>
+            <h1>Hey, Birthday Boy!</h1>
+            <p class="welcome-text">
+                Someone has created something special just for you.
+                Are you ready?
+            </p>
+            <button class="btn btn-gold" id="openSurprise">
+                Open Your Surprise <span>✦</span>
+            </button>
+            <p class="small-note">Made with love by your sister ♡</p>
+        </div>
+    </div>
+
+    <!-- Music -->
+    <audio id="birthdayMusic" loop preload="none">
+        <source src="assets/music/birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Header -->
+    <header class="site-header">
+        <a href="#home" class="logo">For My Bhai <span>♡</span></a>
+
+        <nav class="navigation" id="navigation">
+            <a href="#home">Home</a>
+            <a href="#birthday">Birthday</a>
+            <a href="#memories">Memories</a>
+            <a href="#quiz">Quiz</a>
+            <a href="#letter">Letter</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="music-button" id="musicToggle" aria-label="Toggle birthday music">
+                <span id="musicIcon">♫</span>
+                <span id="musicLabel">Music Off</span>
+            </button>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero section -->
+        <section class="hero section" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">A DAY MADE FOR CELEBRATING YOU</p>
+
+                <h1>
+                    Happy Birthday
+                    <span class="gradient-text">Bhai!</span>
+                </h1>
+
+                <p class="hero-description">
+                    To my forever partner in laughter, my biggest headache
+                    and one of my favourite people. Today is all about you!
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#birthday" class="btn btn-gold">Let's Celebrate ✨</a>
+                    <a href="#letter" class="btn btn-outline">A Letter For You</a>
+                </div>
+
+                <div class="hero-details">
+                    <div>
+                        <strong>05</strong>
+                        <span>December</span>
+                    </div>
+                    <div class="detail-divider"></div>
+                    <div>
+                        <strong>21</strong>
+                        <span>Years of Awesome</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-orbit orbit-one"></div>
+                <div class="hero-orbit orbit-two"></div>
+
+                <div class="hero-image-wrap">
+                    <div class="image-glow"></div>
+                    <img
+                        src="assets/images/brother-1.jpeg"
+                        alt="My brother, the birthday star"
+                        class="hero-image"
+                    >
+                </div>
+
+                <div class="floating-label label-top">The Birthday Star ✦</div>
+                <div class="floating-label label-bottom">21 & Fabulous ♡</div>
+                <span class="floating-heart heart-one">♡</span>
+                <span class="floating-heart heart-two">✦</span>
+            </div>
+
+            <a href="#birthday" class="scroll-indicator">
+                <span>SCROLL TO EXPLORE</span>
+                <span class="scroll-arrow">↓</span>
+            </a>
+        </section>
+
+        <!-- Birthday countdown and age -->
+        <section class="section birthday-section" id="birthday">
+            <div class="section-heading">
+                <p class="eyebrow">TODAY IS YOUR DAY</p>
+                <h2>Cheers to <span class="gradient-text">21 Years!</span></h2>
+                <p class="section-description">
+                    A new chapter, new adventures and countless reasons to smile.
+                </p>
+            </div>
+
+            <div class="age-card">
+                <div class="age-number">21</div>
+                <div class="age-info">
+                    <h3>Twenty One!</h3>
+                    <p>Born on 5 December 2005</p>
+                    <p>Growing up, but never growing boring!</p>
+                </div>
+            </div>
+
+            <div class="countdown-card">
+                <p class="eyebrow" id="countdownHeading">YOUR SPECIAL DAY</p>
+                <div class="countdown" id="countdown">
+                    <div><strong id="days">00</strong><span>Days</span></div>
+                    <div><strong id="hours">00</strong><span>Hours</span></div>
+                    <div><strong id="minutes">00</strong><span>Minutes</span></div>
+                    <div><strong id="seconds">00</strong><span>Seconds</span></div>
+                </div>
+                <p class="countdown-message" id="countdownMessage">
+                    Counting down to your special day!
+                </p>
+            </div>
+        </section>
+
+        <!-- Cake section -->
+        <section class="section cake-section" id="cake">
+            <div class="section-heading">
+                <p class="eyebrow">MAKE A WISH</p>
+                <h2>A Cake Just <span class="gradient-text">For You</span></h2>
+                <p class="section-description">
+                    Close your eyes, make a wish and blow out your candles!
+                </p>
+            </div>
+
+            <div class="cake-area">
+                <div class="cake">
+                    <div class="candles" id="candles"></div>
+                    <div class="cake-top"></div>
+                    <div class="cake-layer layer-one"></div>
+                    <div class="cake-layer layer-two"></div>
+                    <div class="cake-plate"></div>
+                </div>
+                <div class="cake-sparkle sparkle-one">✦</div>
+                <div class="cake-sparkle sparkle-two">✧</div>
+            </div>
+
+            <div class="cake-controls">
+                <button class="btn btn-gold" id="blowCandles">Blow Out Candles ✨</button>
+                <button class="btn btn-outline" id="relightCandles">Light Them Again</button>
+            </div>
+
+            <p class="cake-message" id="cakeMessage">
+                May all your wishes come true! ♡
+            </p>
+        </section>
+
+        <!-- Memories section: 2 brother photos + 2 friends photos -->
+        <section class="section memories-section" id="memories">
+            <div class="section-heading">
+                <p class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</p>
+                <h2>Our Favourite <span class="gradient-text">Memories</span></h2>
+                <p class="section-description">
+                    A few moments worth remembering. Keep smiling and making
+                    beautiful memories!
+                </p>
+            </div>
+
+            <div class="memories-grid">
+
+                <article class="memory-card">
+                    <img src="assets/images/brother-2.jpeg"
+                         alt="My brother smiling" loading="lazy">
+                    <div class="memory-caption">
+                        <span>01 · BROTHER</span>
+                        <h3>Our Birthday Star</h3>
+                    </div>
+                </article>
+
+                <article class="memory-card">
+                    <img src="assets/images/brother-3.jpeg"
+                         alt="A special picture of my brother" loading="lazy">
+                    <div class="memory-caption">
+                        <span>02 · BROTHER</span>
+                        <h3>One of a Kind</h3>
+                    </div>
+                </article>
+
+                <article class="memory-card">
+                    <img src="assets/images/friends-1.jpeg"
+                         alt="My brother with his friends" loading="lazy">
+                    <div class="memory-caption">
+                        <span>03 · FRIENDS</span>
+                        <h3>Good Friends, Great Memories</h3>
+                    </div>
+                </article>
+
+                <article class="memory-card">
+                    <img src="assets/images/friends-2.jpeg"
+                         alt="My brother enjoying a moment with friends" loading="lazy">
+                    <div class="memory-caption">
+                        <span>04 · FRIENDS</span>
+                        <h3>Friendship Forever</h3>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Quiz section -->
+        <section class="section quiz-section" id="quiz">
+            <div class="section-heading">
+                <p class="eyebrow">LET'S SEE HOW WELL YOU KNOW YOURSELF</p>
+                <h2>Birthday <span class="gradient-text">Fun Quiz</span></h2>
+                <p class="section-description">
+                    Answer these fun questions. No cheating!
+                </p>
+            </div>
+
+            <div class="quiz-card">
+                <div class="quiz-topline">
+                    <span id="questionCount">Question 1 of 5</span>
+                    <span>♡ Birthday Challenge</span>
+                </div>
+
+                <div class="quiz-progress">
+                    <div id="progressBar"></div>
+                </div>
+
+                <h3 id="questionText">Loading question...</h3>
+                <div class="quiz-options" id="quizOptions"></div>
+                <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+
+                <button class="btn btn-gold" id="nextQuestion" disabled>
+                    Next Question →
+                </button>
+
+                <div class="quiz-result" id="quizResult" hidden>
+                    <div class="result-icon">🏆</div>
+                    <h3>Quiz Completed!</h3>
+                    <p id="resultText"></p>
+                    <button class="btn btn-outline" id="restartQuiz">
+                        Play Again
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Letter section -->
+        <section class="section letter-section" id="letter">
+            <div class="section-heading">
+                <p class="eyebrow">SOMETHING FROM YOUR SISTER</p>
+                <h2>A Little <span class="gradient-text">Letter For You</span></h2>
+                <p class="section-description">
+                    Some things are better said from the heart.
+                </p>
+            </div>
+
+            <button class="envelope" id="openLetter" aria-expanded="false">
+                <span class="envelope-flap"></span>
+                <span class="envelope-heart">♡</span>
+                <span class="envelope-text">Open Me</span>
+            </button>
+
+            <article class="letter-content" id="letterContent" hidden>
+                <p class="letter-small">TO MY DEAR BROTHER</p>
+                <h3>Happy 21st Birthday! ♡</h3>
+
+                <p>
+                    Dear Bhai,
+                </p>
+
+                <p>
+                    Happy birthday! I hope your 21st year brings you happiness,
+                    success, good health and everything you have been wishing for.
+                </p>
+
+                <p>
+                    We may tease each other, argue over little things and drive
+                    each other crazy sometimes, but you will always be special
+                    to me. I am lucky to have you as my brother.
+                </p>
+
+                <p>
+                    Keep believing in yourself, keep chasing your dreams and
+                    never stop smiling. I hope life gives you countless reasons
+                    to be happy.
+                </p>
+
+                <p>
+                    Enjoy your day, birthday boy. You deserve all the happiness
+                    in the world!
+                </p>
+
+                <p class="letter-signature">
+                    Lots of love,<br>
+                    Your Sister ♡
+                </p>
+            </article>
+        </section>
+
+        <!-- Final celebration -->
+        <section class="section final-section" id="final">
+            <div class="final-stars">✦　✧　♡　✧　✦</div>
+            <p class="eyebrow">ONE LAST THING...</p>
+            <h2>Keep Shining, <span class="gradient-text">Bhai!</span></h2>
+            <p>
+                May your life be filled with laughter, adventures,
+                wonderful people and unforgettable memories.
+            </p>
+
+            <button class="btn btn-gold" id="celebrateButton">
+                Celebrate Again 🎉
+            </button>
+
+            <button class="btn btn-outline replay-button" id="replayButton">
+                Replay From Beginning ↻
+            </button>
+
+            <p class="final-signature">Made with endless love by your sister ♡</p>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Made with ♡ for the best brother. Happy 21st Birthday!</p>
+    </footer>
+
+</body>
+</html>
